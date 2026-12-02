@@ -13,11 +13,13 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
+  final nameController = TextEditingController();
   final passwordController = TextEditingController();
 
   @override
   void dispose() {
     emailController.dispose();
+    nameController.dispose();
     passwordController.dispose();
     super.dispose();
   }
@@ -58,6 +60,13 @@ class _LoginPageState extends State<LoginPage> {
                   ],
                 ),
                 SizedBox(height: 56),
+                TextFormField(
+                  controller: nameController,
+                  decoration: InputDecoration(
+                    hintText: 'Nama Kasir',
+                    prefixIcon: Icon(Icons.person),
+                  ),
+                ),
                 TextFormField(
                   controller: emailController,
                   decoration: InputDecoration(
@@ -102,7 +111,12 @@ class _LoginPageState extends State<LoginPage> {
                     if (_formKey.currentState?.validate() == true) {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => ProfilPage()),
+                        MaterialPageRoute(
+                          builder: (_) => ProfilPage(
+                            email: emailController.text,
+                            name: nameController.text.trim(),
+                          ),
+                        ),
                       );
                     } else {
                       print('Gagal');
