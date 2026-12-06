@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_sesi_5/komponen/form_input_password.dart';
 
 class RegisterPage extends StatefulWidget {
   const new({super.key});
@@ -39,7 +40,10 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                   SizedBox(height: 56),
                   TextFormField(
-                    decoration: InputDecoration(labelText: 'Nama'),
+                    decoration: InputDecoration(
+                      labelText: 'Nama',
+                      prefixIcon: Icon(Icons.person),
+                    ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Harus diisi ya, ga boleh kosong';
@@ -49,7 +53,10 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                   SizedBox(height: 12),
                   TextFormField(
-                    decoration: const InputDecoration(labelText: 'Email'),
+                    decoration: InputDecoration(
+                      labelText: 'Email',
+                      prefixIcon: Icon(Icons.email_outlined),
+                    ),
                     validator: (value) {
                       final email = value?.trim() ?? '';
                       if (email.isEmpty) {
@@ -63,9 +70,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     },
                   ),
                   SizedBox(height: 12),
-                  TextFormField(
-                    obscureText: true,
-                    decoration: const InputDecoration(labelText: 'Password'),
+                  FormInputPassword(
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Password harus diisi loh ya';
