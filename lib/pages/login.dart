@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_sesi_5/pages/profil.dart';
 import 'package:flutter_sesi_5/pages/register.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_sesi_5/komponen/form_input_password.dart';
 
 class LoginPage extends StatefulWidget {
   const new({super.key});
@@ -63,14 +64,15 @@ class _LoginPageState extends State<LoginPage> {
                 TextFormField(
                   controller: nameController,
                   decoration: InputDecoration(
-                    hintText: 'Nama Kasir',
+                    labelText: 'Nama Kasir',
                     prefixIcon: Icon(Icons.person),
                   ),
                 ),
+                SizedBox(height: 8),
                 TextFormField(
                   controller: emailController,
                   decoration: InputDecoration(
-                    hintText: 'Email',
+                    labelText: 'Email',
                     prefixIcon: Icon(Icons.email_outlined),
                   ),
                   validator: (value) {
@@ -80,12 +82,9 @@ class _LoginPageState extends State<LoginPage> {
                     return null;
                   },
                 ),
-                TextFormField(
+                SizedBox(height: 8),
+                FormInputPassword(
                   controller: passwordController,
-                  decoration: InputDecoration(
-                    hintText: 'Password',
-                    prefixIcon: Icon(Icons.lock_outline),
-                  ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Password tidak boleh kosong';
@@ -124,14 +123,31 @@ class _LoginPageState extends State<LoginPage> {
                   },
                   child: Text('Masuk'),
                 ),
-                TextButton(
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.transparent,
+                    foregroundColor: Colors.black87,
+                    shadowColor: Colors.transparent,
+                    overlayColor: Colors.grey,
+                  ).copyWith(elevation: const WidgetStatePropertyAll(0.0)),
                   onPressed: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => RegisterPage()),
                     );
                   },
-                  child: Text('Daftar'),
+                  child: Text.rich(
+                    TextSpan(
+                      text: 'Belum punya akun? ',
+                      children: [
+                        TextSpan(
+                          text: 'Daftar lewat sini',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ],
             ),

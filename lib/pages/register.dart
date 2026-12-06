@@ -102,7 +102,13 @@ class _RegisterPageState extends State<RegisterPage> {
                     child: const Text('Daftar'),
                   ),
                   const SizedBox(height: 18),
-                  TextButton(
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      foregroundColor: Colors.black87,
+                      shadowColor: Colors.transparent,
+                      overlayColor: Colors.grey,
+                    ).copyWith(elevation: const WidgetStatePropertyAll(0.0)),
                     onPressed: () => Navigator.pop(context),
                     child: const Text('Klik ini aja kalau udah punya akun'),
                   ),

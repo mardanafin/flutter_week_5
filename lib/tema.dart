@@ -5,6 +5,9 @@ import 'colors.dart';
 class Tema {
   static ThemeData lightTheme() {
     return ThemeData(
+      fontFamily: 'Inter',
+      primaryColor: AppColors.primary,
+      dividerColor: AppColors.secondary,
       scaffoldBackgroundColor: Colors.white,
       appBarTheme: AppBarThemeData(backgroundColor: Colors.white),
       inputDecorationTheme: InputDecorationThemeData(
